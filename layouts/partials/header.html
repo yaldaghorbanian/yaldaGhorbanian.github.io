@@ -1,0 +1,88 @@
+
+{{ $isFa := eq .Site.Language.Lang "fa" }}
+
+<header class="site-header">
+    <div class="container header-container">
+
+        <a href="{{ "/" | relLangURL }}" class="site-logo" aria-label="{{ if $isFa }}صفحه اصلی{{ else }}Home{{ end }}">
+            YG<span>.</span>
+        </a>
+
+        <nav
+            class="main-nav"
+            id="main-navigation"
+            aria-label="{{ if $isFa }}منوی اصلی{{ else }}Main navigation{{ end }}"
+        >
+            <a href="{{ "/" | relLangURL }}">
+                {{ if $isFa }}خانه{{ else }}Home{{ end }}
+            </a>
+
+            <a href="{{ "/about/" | relLangURL }}">
+                {{ if $isFa }}درباره من{{ else }}About{{ end }}
+            </a>
+
+            <a href="{{ "/research/" | relLangURL }}">
+                {{ if $isFa }}پژوهش{{ else }}Research{{ end }}
+            </a>
+
+            <a href="{{ "/projects/" | relLangURL }}">
+                {{ if $isFa }}پروژه‌ها{{ else }}Projects{{ end }}
+            </a>
+
+            <a href="{{ "/writing/" | relLangURL }}">
+                {{ if $isFa }}نوشته‌ها{{ else }}Writing{{ end }}
+            </a>
+
+            <a href="{{ "/search/" | relLangURL }}">
+                {{ if $isFa }}جست‌وجو{{ else }}Search{{ end }}
+            </a>
+
+            <a href="{{ "/contact/" | relLangURL }}">
+                {{ if $isFa }}تماس با من{{ else }}Contact{{ end }}
+            </a>
+        </nav>
+
+        <div class="header-controls">
+
+            {{ if .IsTranslated }}
+                {{ range .Translations }}
+                    <a
+                        href="{{ .RelPermalink }}"
+                        class="language-switch"
+                        aria-label="{{ if eq .Lang "fa" }}تغییر زبان به فارسی{{ else }}Switch to English{{ end }}"
+                    >
+                        {{ if eq .Lang "fa" }}FA{{ else }}EN{{ end }}
+                    </a>
+                {{ end }}
+            {{ else }}
+                {{ if $isFa }}
+                    <a href="/" class="language-switch" aria-label="تغییر زبان به انگلیسی">EN</a>
+                {{ else }}
+                    <a href="/fa/" class="language-switch" aria-label="تغییر زبان به فارسی">FA</a>
+                {{ end }}
+            {{ end }}
+
+            <button
+                type="button"
+                class="theme-toggle"
+                aria-label="{{ if $isFa }}تغییر حالت روشن و تاریک{{ else }}Toggle color theme{{ end }}"
+                title="{{ if $isFa }}تغییر پوسته{{ else }}Toggle theme{{ end }}"
+                data-theme-toggle
+            >
+                <span data-theme-icon>☾</span>
+            </button>
+
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                aria-label="{{ if $isFa }}باز کردن منو{{ else }}Open navigation menu{{ end }}"
+                aria-expanded="false"
+                aria-controls="main-navigation"
+                data-menu-toggle
+            >
+                <span data-menu-icon>☰</span>
+            </button>
+
+        </div>
+    </div>
+</header>

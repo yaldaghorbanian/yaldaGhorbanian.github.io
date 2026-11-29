@@ -1,0 +1,54 @@
+
+{{ $isFa := eq .Site.Language.Lang "fa" }}
+
+<footer class="site-footer">
+    <div class="container footer-container">
+
+        <div class="footer-main">
+            <a href="{{ "/" | relLangURL }}" class="footer-logo">
+                YG<span>.</span>
+            </a>
+
+            <p>
+                {{ if $isFa }}
+                    کاوش در علم، ساختن ایده‌ها.
+                {{ else }}
+                    Exploring science. Building ideas.
+                {{ end }}
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="{{ "/" | relLangURL }}">
+                {{ if $isFa }}خانه{{ else }}Home{{ end }}
+            </a>
+
+            <a href="{{ "/about/" | relLangURL }}">
+                {{ if $isFa }}درباره من{{ else }}About{{ end }}
+            </a>
+
+            <a href="{{ "/projects/" | relLangURL }}">
+                {{ if $isFa }}پروژه‌ها{{ else }}Projects{{ end }}
+            </a>
+
+            <a href="{{ "/contact/" | relLangURL }}">
+                {{ if $isFa }}تماس با من{{ else }}Contact{{ end }}
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>
+                © {{ now.Year }} Yalda Ghorbanian
+            </span>
+
+            <span>
+                {{ if $isFa }}
+                    ساخته‌شده با کنجکاوی و Hugo.
+                {{ else }}
+                    Built with curiosity and Hugo.
+                {{ end }}
+            </span>
+        </div>
+
+    </div>
+</footer>

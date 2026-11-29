@@ -1,0 +1,61 @@
+
+{{ define "main" }}
+<article class="page search-page">
+    <div class="container page-container">
+
+        <header class="page-header">
+            <p class="eyebrow">EXPLORE THE KNOWLEDGE</p>
+
+            <h1>{{ .Title }}</h1>
+
+            <p class="page-description">
+                {{ .Description }}
+            </p>
+        </header>
+
+        <section class="search-section">
+
+            <form class="search-form" id="site-search-form" role="search">
+                <label for="site-search-input">
+                    {{ if eq .Site.Language.Lang "fa" }}
+                        عبارت موردنظر را جست‌وجو کن
+                    {{ else }}
+                        Search articles and research notes
+                    {{ end }}
+                </label>
+
+                <div class="search-input-wrapper">
+                    <input
+                        type="search"
+                        id="site-search-input"
+                        name="q"
+                        placeholder="{{ if eq .Site.Language.Lang "fa" }}عنوان، موضوع یا کلمهٔ کلیدی...{{ else }}Enter a title, topic, or keyword...{{ end }}"
+                        autocomplete="off"
+                        aria-controls="search-results"
+                    >
+
+                    <button type="submit" class="search-submit">
+                        {{ if eq .Site.Language.Lang "fa" }}
+                            جست‌وجو
+                        {{ else }}
+                            Search
+                        {{ end }}
+                    </button>
+                </div>
+            </form>
+
+            <p class="search-status" id="search-status" aria-live="polite">
+                {{ if eq .Site.Language.Lang "fa" }}
+                    عبارت موردنظر را وارد کن.
+                {{ else }}
+                    Enter a search term to explore the articles.
+                {{ end }}
+            </p>
+
+            <div class="search-results" id="search-results"></div>
+
+        </section>
+
+    </div>
+</article>
+{{ end }}

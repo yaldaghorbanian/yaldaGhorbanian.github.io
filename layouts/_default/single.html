@@ -1,0 +1,139 @@
+
+{{ define "main" }}
+
+<article class="page article-page">
+    <div class="container page-container">
+
+        <header class="article-header">
+
+            <a class="article-back-link" href="{{ "writing/" | relLangURL }}">
+                {{ if eq .Site.Language.Lang "fa" }}
+                    ← بازگشت به نوشته‌ها
+                {{ else }}
+                    ← Back to Writing
+                {{ end }}
+            </a>
+
+            <p class="eyebrow">
+                {{ if eq .Site.Language.Lang "fa" }}
+                    یادداشت‌ها و نوشته‌ها
+                {{ else }}
+                    PERSONAL JOURNAL
+                {{ end }}
+            </p>
+
+            <h1>{{ .Title }}</h1>
+
+            {{ with .Description }}
+                <p class="article-description">{{ . }}</p>
+            {{ end }}
+
+            <div class="article-meta">
+
+                <time datetime="{{ .Date.Format "2006-01-02" }}">
+                    {{ .Date | time.Format ":date_long" }}
+                </time>
+
+                {{ with .Params.categories }}
+                    <span class="article-category">{{ index . 0 }}</span>
+                {{ end }}
+
+                <span class="article-reading-time">
+                    {{ if eq $.Site.Language.Lang "fa" }}
+                        حدود {{ $.ReadingTime }} دقیقه مطالعه
+                    {{ else }}
+                        {{ $.ReadingTime }} min read
+                    {{ end }}
+                </span>
+
+            </div>
+
+        </header>
+
+
+        {{ with .Params.image }}
+            <figure class="article-featured-image">
+                <img
+                    src="{{ . | relURL }}"
+                    alt="{{ $.Params.imageAlt | default $.Title }}"
+                    loading="eager"
+                >
+
+                {{ with $.Params.imageCaption }}
+                    <figcaption>{{ . }}</figcaption>
+                {{ end }}
+            </figure>
+        {{ end }}
+
+        <div class="article-divider"></div>
+
+        
+        <div class="article-divider"></div>
+
+        {{ with .TableOfContents }}
+            <details class="article-toc" open>
+                <summary>
+                    {{ if eq $.Site.Language.Lang "fa" }}
+                        فهرست مطالب
+                    {{ else }}
+                        Table of Contents
+                    {{ end }}
+                </summary>
+
+                <div class="article-toc-content">
+                    {{ . }}
+                </div>
+            </details>
+        {{ end }}
+
+        <div class="page-content article-content">
+            {{ .Content }}
+        </div>
+
+
+        
+        <nav class="article-pagination" aria-label="Article navigation">
+
+            {{ with .PrevInSection }}
+                <a class="article-pagination-link article-pagination-previous" href="{{ .RelPermalink }}">
+                    <span class="article-pagination-label">
+                        {{ if eq $.Site.Language.Lang "fa" }}
+                            مقاله قبلی
+                        {{ else }}
+                            Previous article
+                        {{ end }}
+                    </span>
+                    <span class="article-pagination-title">{{ .Title }}</span>
+                </a>
+            {{ end }}
+
+            {{ with .NextInSection }}
+                <a class="article-pagination-link article-pagination-next" href="{{ .RelPermalink }}">
+                    <span class="article-pagination-label">
+                        {{ if eq $.Site.Language.Lang "fa" }}
+                            مقاله بعدی
+                        {{ else }}
+                            Next article
+                        {{ end }}
+                    </span>
+                    <span class="article-pagination-title">{{ .Title }}</span>
+                </a>
+            {{ end }}
+
+        </nav>
+
+        <footer class="article-footer">
+            <a class="article-back-link" href="{{ "writing/" | relLangURL }}">
+                {{ if eq .Site.Language.Lang "fa" }}
+                    ← بازگشت به همه نوشته‌ها
+                {{ else }}
+                    ← Back to all articles
+                {{ end }}
+            </a>
+        </footer>
+
+
+    </div>
+</article>
+
+{{ end }}

@@ -1,3 +1,40 @@
-baseURL: https://example.org/
-languageCode: en-us
-title: My New Hugo Site
+
+baseURL: "https://yaldaghorbanian.github.io/"
+title: "Yalda Ghorbanian"
+
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: false
+
+languages:
+  en:
+    label: English
+    locale: en-US
+    weight: 1
+    contentDir: content/en
+  fa:
+    label: فارسی
+    locale: fa-IR
+    weight: 2
+    contentDir: content/fa
+
+enableRobotsTXT: true
+
+pagination:
+  pagerSize: 10
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+taxonomies:
+  category: categories
+  tag: tags
+
+
+markup:
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+    ordered: false

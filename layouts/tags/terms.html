@@ -1,0 +1,57 @@
+
+{{ define "main" }}
+<article class="page writing-page taxonomy-page">
+    <div class="container page-container">
+
+        <header class="page-header">
+            <p class="eyebrow">EXPLORE WRITING</p>
+
+            <h1>
+                {{ if eq .Site.Language.Lang "fa" }}
+                    برچسب‌های نوشته‌ها
+                {{ else }}
+                    Writing Tags
+                {{ end }}
+            </h1>
+
+            <p class="page-description">
+                {{ if eq .Site.Language.Lang "fa" }}
+                    نوشته‌ها را با استفاده از برچسب‌های موضوعی پیدا کن.
+                {{ else }}
+                    Explore articles through their topics and keywords.
+                {{ end }}
+            </p>
+        </header>
+
+        <div class="taxonomy-grid">
+            {{ range .Data.Terms.ByCount }}
+                <a class="taxonomy-card" href="{{ .Page.RelPermalink }}">
+                    <span class="taxonomy-card-name">
+                        {{ .Page.Title }}
+                    </span>
+
+                    <span class="taxonomy-card-count">
+                        {{ .Count }}
+                        {{ if eq $.Site.Language.Lang "fa" }}
+                            نوشته
+                        {{ else }}
+                            articles
+                        {{ end }}
+                    </span>
+                </a>
+            {{ end }}
+        </div>
+
+        <div class="taxonomy-back">
+            <a href="{{ "writing/" | relLangURL }}">
+                {{ if eq .Site.Language.Lang "fa" }}
+                    ← بازگشت به نوشته‌ها
+                {{ else }}
+                    ← Back to Writing
+                {{ end }}
+            </a>
+        </div>
+
+    </div>
+</article>
+{{ end }}

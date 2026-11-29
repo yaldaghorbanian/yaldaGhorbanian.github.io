@@ -1,0 +1,121 @@
+
+{{ define "main" }}
+<article class="page writing-page taxonomy-page">
+    <div class="container page-container">
+
+        <header class="page-header">
+            <a class="article-back-link" href="{{ "categories/" | relLangURL }}">
+                {{ if eq .Site.Language.Lang "fa" }}
+                    ← همه دسته‌بندی‌ها
+                {{ else }}
+                    ← All Categories
+                {{ end }}
+            </a>
+
+            <p class="eyebrow">WRITING CATEGORY</p>
+
+            <h1>{{ .Title }}</h1>
+
+            <p class="page-description">
+                {{ if eq .Site.Language.Lang "fa" }}
+                    نوشته‌های منتشرشده در این دسته‌بندی
+                {{ else }}
+                    Articles published in this category.
+                {{ end }}
+            </p>
+        </header>
+
+        {{ $posts := where .Pages "Draft" false }}
+        {{ $posts = sort $posts "Date" "desc" }}
+        {{ $paginator := .Paginate $posts 6 }}
+
+        {{ if $paginator.TotalNumberOfElements }}
+
+            <section class="writing-archive">
+
+                <div class="writing-archive-header">
+                    <h2>
+                        {{ if eq .Site.Language.Lang "fa" }}
+                            نوشته‌ها
+                        {{ else }}
+                            Articles
+                        {{ end }}
+                    </h2>
+
+                    <span>{{ $paginator.TotalNumberOfElements }}</span>
+                </div>
+
+                <div class="writing-grid">
+                    {{ range $paginator.Pages }}
+                        <article class="writing-card">
+
+                            <div class="writing-card-meta">
+                                <time datetime="{{ .Date.Format "2006-01-02" }}">
+                                    {{ .Date | time.Format ":date_long" }}
+                                </time>
+                            </div>
+
+                            <h3>
+                                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                            </h3>
+
+                            {{ with .Description }}
+                                <p>{{ . }}</p>
+                            {{ else }}
+                                <p>{{ .Summary | plainify | truncate 180 }}</p>
+                            {{ end }}
+
+                            <a class="writing-card-link" href="{{ .RelPermalink }}">
+                                {{ if eq .Site.Language.Lang "fa" }}
+                                    ادامه مطلب ←
+                                {{ else }}
+                                    Read article →
+                                {{ end }}
+                            </a>
+
+                        </article>
+                    {{ end }}
+                </div>
+
+                {{ if gt $paginator.TotalPages 1 }}
+                    <nav class="writing-pagination" aria-label="Pagination">
+
+                        {{ if $paginator.HasPrev }}
+                            <a class="pagination-link" href="{{ $paginator.Prev.URL }}">
+                                {{ if eq .Site.Language.Lang "fa" }}← قبلی{{ else }}← Previous{{ end }}
+                            </a>
+                        {{ end }}
+
+                        <div class="pagination-pages">
+                            {{ range $paginator.Pagers }}
+                                <a class="pagination-page {{ if eq .PageNumber $paginator.PageNumber }}is-active{{ end }}"
+                                   href="{{ .URL }}">
+                                    {{ .PageNumber }}
+                                </a>
+                            {{ end }}
+                        </div>
+
+                        {{ if $paginator.HasNext }}
+                            <a class="pagination-link" href="{{ $paginator.Next.URL }}">
+                                {{ if eq .Site.Language.Lang "fa" }}بعدی →{{ else }}Next →{{ end }}
+                            </a>
+                        {{ end }}
+
+                    </nav>
+                {{ end }}
+
+            </section>
+
+        {{ else }}
+            <div class="writing-empty">
+                {{ if eq .Site.Language.Lang "fa" }}
+                    هنوز نوشته‌ای در این دسته‌بندی منتشر نشده است.
+                {{ else }}
+                    No articles in this category yet.
+                {{ end }}
+            </div>
+        {{ end }}
+
+    </div>
+</article>
+{{ end }}

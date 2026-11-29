@@ -1,0 +1,92 @@
+
+{{ define "main" }}
+
+{{ $isFa := eq .Site.Language.Lang "fa" }}
+
+<section class="hero">
+    <div class="container hero-container">
+
+        <div class="hero-content">
+
+            <p class="eyebrow">
+                {{ if $isFa }}
+                    پژوهشگر · توسعه‌دهنده · نوآور
+                {{ else }}
+                    RESEARCHER · DEVELOPER · INNOVATOR
+                {{ end }}
+            </p>
+
+            <h1>
+                {{ if $isFa }}
+                    کاوش در علم.<br>
+                    ساختن ایده‌ها.
+                {{ else }}
+                    Exploring Science.<br>
+                    Building Ideas.
+                {{ end }}
+            </h1>
+
+            <p class="hero-name">
+                Yalda Ghorbanian
+            </p>
+
+            <p class="hero-description">
+                {{ if $isFa }}
+                    من پژوهشگر زیست‌شناسی مولکولی هستم و به شناخت سازوکارهای
+                    سامانه‌های زیستی، به‌کارگیری روش‌های محاسباتی و توسعه
+                    راهکارهای نوآورانه برای چالش‌های علمی علاقه‌مندم.
+                {{ else }}
+                    I am a molecular biology researcher interested in
+                    understanding biological systems, exploring
+                    computational approaches, and building technology-driven
+                    solutions for scientific challenges.
+                {{ end }}
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{{ "/about/" | relLangURL }}" class="button button-primary">
+                    {{ if $isFa }}درباره من{{ else }}About Me{{ end }}
+                </a>
+
+                <a href="{{ "/projects/" | relLangURL }}" class="button button-secondary">
+                    {{ if $isFa }}مشاهده پروژه‌ها{{ else }}Explore Projects{{ end }}
+                </a>
+
+            </div>
+
+            <div class="hero-socials">
+
+                <a href="https://github.com/Rose646"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/yalda-ghorbanian/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-side">
+            <span class="hero-index">01 / 05</span>
+            <span class="hero-side-line"></span>
+
+            <span class="hero-side-label">
+                {{ if $isFa }}
+                    وب‌سایت شخصی
+                {{ else }}
+                    PERSONAL PORTFOLIO
+                {{ end }}
+            </span>
+        </div>
+
+    </div>
+</section>
+
+{{ end }}

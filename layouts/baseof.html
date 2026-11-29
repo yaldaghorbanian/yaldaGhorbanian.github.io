@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}" dir="{{ if eq .Site.Language.Lang "fa" }}rtl{{ else }}ltr{{ end }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {{/* Page title */}}
+    <title>
+        {{ if .IsHome }}
+            {{ .Site.Title }} | {{ if eq .Site.Language.Lang "fa" }}وب‌سایت شخصی و پژوهشی{{ else }}Personal & Research Portfolio{{ end }}
+        {{ else }}
+            {{ .Title }} | {{ .Site.Title }}
+        {{ end }}
+    </title>
+
+    {{/* Meta description */}}
+    {{ $description := .Description | default .Summary | plainify | htmlUnescape | strings.TrimSpace }}
+
+    {{ if not $description }}
+        {{ if eq .Site.Language.Lang "fa" }}
+            {{ $description = "وب‌سایت شخصی یلدا قربانیان؛ پژوهشگر زیست‌شناسی مولکولی، علاقه‌مند به علوم زیستی، پژوهش محاسباتی و توسعه فناوری." }}
+        {{ else }}
+            {{ $description = "The personal and research portfolio of Yalda Ghorbanian, a molecular biology researcher interested in biological systems, computational research, and scientific innovation." }}
+        {{ end }}
+    {{ end }}
+
+    <meta name="description" content="{{ $description | htmlEscape }}">
+
+    <meta name="author" content="Yalda Ghorbanian">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#F7F5F0">
+
+    {{/* Open Graph metadata */}}
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
+    <meta property="og:description" content="{{ $description | htmlEscape }}">
+    <meta property="og:site_name" content="{{ .Site.Title }}">
+    <meta property="og:locale" content="{{ if eq .Site.Language.Lang "fa" }}fa_IR{{ else }}en_US{{ end }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+
+    {{/* Twitter / X metadata */}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
+    <meta name="twitter:description" content="{{ $description | htmlEscape }}">
+
+    {{/* Standard favicon */}}
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    {{/* Stylesheet */}}
+    {{ $css := resources.Get "css/main.css" }}
+    {{ if $css }}
+        {{ $style := $css | minify | fingerprint }}
+        <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+    {{ end }}
+
+    {{/* Apply saved theme before rendering */}}
+    <script>
+        (() => {
+            const key = "personal-website-theme";
+            const saved = localStorage.getItem(key);
+
+            const theme =
+                saved === "light" || saved === "dark"
+                    ? saved
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches
+                        ? "dark"
+                        : "light";
+
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+</head>
+
+<body>
+
+    {{ partial "header.html" . }}
+
+    <main id="main-content">
+        {{ block "main" . }}{{ end }}
+    </main>
+
+    {{ partial "footer.html" . }}
+
+    {{ $js := resources.Get "js/theme.js" }}
+    {{ if $js }}
+        {{ $script := $js | minify | fingerprint }}
+        <script src="{{ $script.RelPermalink }}"
+                integrity="{{ $script.Data.Integrity }}"
+                defer></script>
+    {{ end }}
+
+</body>
+</html>
